@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080812">
+<title>Loading...</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle, #17102c, #050509 75%);
+  color: white;
+}
+
+.container {
+  text-align: center;
+  width: 100%;
+  padding: 20px;
+}
+
+.spinner {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  border: 5px solid rgba(255,255,255,.08);
+  border-top: 5px solid #00f7ff;
+  border-right: 5px solid #ff00e6;
+  border-bottom: 5px solid #7c00ff;
+  animation: spin .8s linear infinite;
+  box-shadow: 0 0 20px #00eaff,
+              0 0 45px #9c00ff,
+              inset 0 0 20px #ff00e6;
+  margin: 0 auto 30px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+h1 {
+  font-size: 25px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+  text-shadow: 0 0 15px #00eaff;
+}
+
+p {
+  color: #bbb;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.progress {
+  width: 250px;
+  height: 8px;
+  background: #292438;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: auto;
+  box-shadow: 0 0 12px #9d00ff;
+}
+
+.bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg,#00f7ff,#ff00e6);
+  box-shadow: 0 0 15px #00f7ff;
+}
+
+#count {
+  color: #00f7ff;
+  font-size: 35px;
+  font-weight: bold;
+  margin-top: 22px;
+  text-shadow: 0 0 15px #00eaff;
+}
+
+.small {
+  font-size: 11px;
+  color: #777;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="spinner"></div>
+
+  <h1>PLEASE WAIT</h1>
+  <p>Preparing your experience...</p>
+
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <div id="count">3</div>
+
+  <div class="small">YOU WILL BE REDIRECTED AUTOMATICALLY</div>
+
+</div>
+
+<script>
+const destination =
+"https://3dvirallink2.blogspot.com/?m=1";
+
+let remaining = 3;
+let progress = 0;
+
+const count = document.getElementById("count");
+const bar = document.getElementById("bar");
+
+const timer = setInterval(() => {
+  remaining--;
+  progress += 100 / 3;
+
+  count.textContent = Math.max(remaining, 0);
+  bar.style.width = Math.min(progress, 100) + "%";
+
+  if (remaining <= 0) {
+    clearInterval(timer);
+    window.location.replace(destination);
+  }
+}, 1000);
+</script>
+
+</body>
+</html>
